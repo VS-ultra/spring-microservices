@@ -1,0 +1,56 @@
+{
+  "uid": "caller-circuit-breaker",
+  "title": "Caller Service Circuit Breaker",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Calls by outcome",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "practice-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (kind) (increase(resilience4j_circuitbreaker_calls_seconds_count{job=\"caller-service\"}[1m]))",
+          "legendFormat": "{{kind}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Circuit breaker state",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "practice-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "resilience4j_circuitbreaker_state{job=\"caller-service\"} == 1",
+          "legendFormat": "{{name}} {{state}}"
+        }
+      ]
+    }
+  ]
+}
